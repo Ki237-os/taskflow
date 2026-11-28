@@ -59,10 +59,10 @@ button{padding:12px 18px;border:0;border-radius:9px;background:#6654d9;color:whi
 
 @app.route("/")
 def index():
-init_db()
-with sqlite3.connect(DB) as con:
-tasks = con.execute("SELECT * FROM tasks ORDER BY id DESC").fetchall()
-return render_template_string(HTML, tasks=tasks)
+    init_db()
+    with sqlite3.connect(DB) as con:
+        tasks = con.execute("SELECT * FROM tasks ORDER BY id DESC").fetchall()
+    return render_template_string(HTML, tasks=tasks)
 
 @app.route("/add", methods=["POST"])
 def add():
