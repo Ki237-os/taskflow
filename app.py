@@ -6,15 +6,14 @@ app = Flask(__name__)
 DB = os.path.join(os.path.dirname(__file__), "tasks.db")
 
 def init_db():
-with sqlite3.connect(DB) as con:
-con.execute("""
-CREATE TABLE IF NOT EXISTS tasks (
-id INTEGER PRIMARY KEY AUTOINCREMENT,
-title TEXT NOT NULL,
-done INTEGER DEFAULT 0
-)
-""")
-
+    with sqlite3.connect(DB) as con:
+        con.execute("""
+            CREATE TABLE IF NOT EXISTS tasks (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                title TEXT NOT NULL,
+                done INTEGER DEFAULT 0
+            )
+        """)
 HTML = """
 <!DOCTYPE html>
 <html lang="ja">
