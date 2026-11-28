@@ -7,8 +7,8 @@ DB = os.path.join(os.path.dirname(__file__), "tasks.db")
 
 
 def init_db():
-with sqlite3.connect(DB) as con:
-con.execute("""
+    with sqlite3.connect(DB) as con:
+        con.execute("""
 CREATE TABLE IF NOT EXISTS tasks (
 id INTEGER PRIMARY KEY AUTOINCREMENT,
 title TEXT NOT NULL,
