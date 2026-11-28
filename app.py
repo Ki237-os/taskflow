@@ -65,15 +65,19 @@ def index():
     return render_template_string(HTML, tasks=tasks)
 
 @app.route("/add", methods=["POST"])
+@app.route("/add", methods=["POST"])
 def add():
-title = request.form.get("title", "").strip()
-if title:
-with sqlite3.connect(DB) as con:
-con.execute("INSERT INTO tasks(title) VALUES (?)", (title,))
-return redirect("/")
+    title = request.form.get("title", "").strip()
+    if title:
+        with sqlite3.connect(DB) as con:
+            con.execute("INSERT INTO tasks(title) VALUES (?)", (title,))
+    return redirect("/")
 
 @app.route("/toggle/<int:task_id>")
 def toggle(task_id):
+    with sqlite3.connect(DB) as con:
+        con.execute("UPDATE tasks SET done = 1 - done WHERE id = ?", (task_id,))
+    return redirect("/")
 with sqlite3.connect(DB) as con:
 con.execute("UPDATE tasks SET done = 1 - done WHERE id = ?", (task_id,))
 return redirect("/")
